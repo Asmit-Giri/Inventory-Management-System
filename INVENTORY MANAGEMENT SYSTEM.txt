@@ -1,0 +1,87 @@
+products = {
+    "Laptop": 50000,
+    "Mobile": 20000,
+    "Headphones": 2000,
+    "Keyboard": 1000,
+    "Mouse": 500
+}
+
+cart = []
+
+def show_products():
+    print("\n--- AVAILABLE PRODUCTS ---")
+
+    for product, price in products.items():
+        print(product, "- Rs.", price)
+
+def add_to_cart():
+    show_products()
+
+    product = input("\nEnter product name: ")
+
+    if product in products:
+        cart.append(product)
+        print(product, "added to cart!")
+    else:
+        print("Product not found.")
+
+def show_cart():
+    print("\n--- YOUR CART ---")
+
+    if len(cart) == 0:
+        print("Cart is empty.")
+        return
+
+    total = 0
+
+    for product in cart:
+        print(product, "- Rs.", products[product])
+        total = total + products[product]
+
+    print("----------------")
+    print("Total = Rs.", total)
+
+def remove_from_cart():
+    if len(cart) == 0:
+        print("\nCart is empty.")
+        return
+
+    show_cart()
+
+    product = input("\nEnter product to remove: ")
+
+    if product in cart:
+        cart.remove(product)
+        print(product, "removed from cart!")
+    else:
+        print("Product is not in cart.")
+
+while True:
+
+    print("\n===== ONLINE SHOPPING CART =====")
+    print("1. Show Products")
+    print("2. Add to Cart")
+    print("3. View Cart")
+    print("4. Remove from Cart")
+    print("5. Exit")
+
+    choice = int(input("\nEnter your choice: "))
+
+    if choice == 1:
+        show_products()
+
+    elif choice == 2:
+        add_to_cart()
+
+    elif choice == 3:
+        show_cart()
+
+    elif choice == 4:
+        remove_from_cart()
+
+    elif choice == 5:
+        print("\nThank you for shopping!")
+        break
+
+    else:
+        print("Invalid choice. Please try again.")
